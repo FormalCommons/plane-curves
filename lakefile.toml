@@ -19,7 +19,7 @@ warningAsError = true
 [[require]]
 name = "TauCeti"
 git = "https://github.com/TauCetiProject/TauCeti"
-rev = "cd41bffcb343151b3e58c89392e206b11fe78c1c"
+rev = "d5573ad059a8028aea4cb19c15fa53e5197803b2"
 
 [[lean_lib]]
 name = "PlaneCurves"
