@@ -60,6 +60,14 @@ jobs:
       - name: fetch Mathlib's build cache
         if: steps.look.outputs.cache-hit != 'true' && steps.restore.outputs.cache-matched-key == ''
         run: lake exe cache get
+      # Tau Ceti's own build cache, from the service its lakefile declares:
+      # every output in the newest map published for the pinned Tau Ceti
+      # commit or a recent ancestor. Maps are published for snapshot tags
+      # (main-YYYY-MM-DD). With no map Lake reports an error, and the build
+      # then compiles the imported Tau Ceti modules from source.
+      - name: fetch Tau Ceti's build cache
+        if: steps.look.outputs.cache-hit != 'true' && steps.restore.outputs.cache-matched-key == ''
+        run: lake cache get --package=TauCeti || echo "::warning::no Tau Ceti cache for this pin; building it from source"
       - name: build the imported Tau Ceti modules
         if: steps.look.outputs.cache-hit != 'true'
         run: |

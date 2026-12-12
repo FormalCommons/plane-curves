@@ -23,6 +23,7 @@ later.
 
 ```sh
 lake exe cache get
+lake cache get --package=TauCeti
 lake build --wfail
 ```
 
